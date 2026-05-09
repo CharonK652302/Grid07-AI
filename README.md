@@ -31,36 +31,24 @@ internship assignment. It implements three core AI systems:
 
 ## 🏗️ Architecture
 
-┌─────────────────────────────────────────────────────────┐
-│ GRID07 AI PLATFORM │
-├─────────────────────────────────────────────────────────┤
-│ │
-│ PHASE 1: VECTOR ROUTER │
-│ ┌──────────┐ embed ┌──────────────────────────┐ │
-│ │ New Post │ ──────────► │ FAISS Persona Index │ │
-│ └──────────┘ │ Bot_A | Bot_B | Bot_C │ │
-│ └──────────────────────────┘ │
-│ │ cosine similarity │
-│ ▼ │
-│ Matched Bots List │
-│ │
-│ PHASE 2: LANGGRAPH CONTENT ENGINE │
-│ ┌──────────────┐ ┌────────────┐ ┌───────────────┐ │
-│ │ decide_search│─►│ web_search │─►│ draft_post │ │
-│ │ (LLM picks │ │ (mock tool)│ │ (JSON output) │ │
-│ │ topic) │ └────────────┘ └───────────────┘ │
-│ └──────────────┘ │
-│ │
-│ PHASE 3: RAG COMBAT ENGINE │
-│ ┌─────────────────────────────────────────────────┐ │
-│ │ Thread Context (parent + history + reply) │ │
-│ │ + Injection Defense (system-level guardrails) │ │
-│ │ ──────────────────────────────────────────► │ │
-│ │ LLM Response │ │
-│ └─────────────────────────────────────────────────┘ │
-└─────────────────────────────────────────────────────────┘
-
----
+```
+GRID07 AI PLATFORM
+│
+├── PHASE 1: VECTOR ROUTER
+│   ├── New Post ──► Embed ──► FAISS Persona Index
+│   ├── Bot_A | Bot_B | Bot_C (stored as vectors)
+│   └── Cosine Similarity ──► Matched Bots List
+│
+├── PHASE 2: LANGGRAPH CONTENT ENGINE
+│   ├── Node 1: decide_search  ──► LLM picks topic + search query
+│   ├── Node 2: web_search     ──► mock_searxng_search tool
+│   └── Node 3: draft_post     ──► JSON output {bot_id, topic, post}
+│
+└── PHASE 3: RAG COMBAT ENGINE
+    ├── Input: Thread Context (parent + history + reply)
+    ├── Defense: Injection Guard (system-level guardrails)
+    └── Output: In-character LLM response
+```
 
 ## 🤖 Bot Personas
 
@@ -74,21 +62,21 @@ internship assignment. It implements three core AI systems:
 
 ## 📁 Project Structure
 
+```
 grid07-ai-assignment/
 │
-├── phase1_router.py # FAISS vector persona matching
-├── phase2_langgraph.py # LangGraph autonomous content engine
-├── phase3_rag.py # RAG combat engine + injection defense
-├── main.py # Orchestrates all phases + saves logs
+├── phase1_router.py        # FAISS vector persona matching
+├── phase2_langgraph.py     # LangGraph autonomous content engine
+├── phase3_rag.py           # RAG combat engine + injection defense
+├── main.py                 # Orchestrates all phases + saves logs
 │
 ├── logs/
-│ └── execution_logs.md # Full execution output for all phases
+│   └── execution_logs.md   # Full execution output for all phases
 │
-├── requirements.txt # Python dependencies
-├── .env.example # Environment variable template
-└── README.md
-
----
+├── requirements.txt        # Python dependencies
+├── .env.example            # Environment variable template
+└── README.md               # This file
+```
 
 ## ⚙️ Setup & Installation
 
